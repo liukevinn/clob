@@ -19,5 +19,15 @@ end tell
 '''
 
 while True:
+    sent_at = time.strftime("%Y-%m-%d %H:%M:%S")
     subprocess.run(["osascript", "-e", script], check=True)
-    time.sleep(INTERVAL)
+    print(f"[{sent_at}] Sent message to {RECIPIENT}")
+
+    elapsed = 0
+    while elapsed < INTERVAL:
+        remaining = INTERVAL - elapsed
+        next_at = time.strftime("%H:%M:%S", time.localtime(time.time() + remaining))
+        print(f"  Next message in {remaining}s (at {next_at})", end="\r", flush=True)
+        time.sleep(5)
+        elapsed += 5
+    print()
